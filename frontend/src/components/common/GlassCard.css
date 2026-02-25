@@ -1,0 +1,184 @@
+.glass-card-component {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.glass-card-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Variants */
+.glass-card--default {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.glass-card--dark {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.glass-card--light {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.glass-card--primary {
+  background: rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+.glass-card--success {
+  background: rgba(52, 211, 153, 0.08);
+  border-color: rgba(52, 211, 153, 0.2);
+}
+
+.glass-card--warning {
+  background: rgba(251, 191, 36, 0.08);
+  border-color: rgba(251, 191, 36, 0.2);
+}
+
+.glass-card--danger {
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.2);
+}
+
+/* Hover effect */
+.glass-card--hover {
+  transition: all 0.25s ease;
+}
+
+.glass-card--hover:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Clickable */
+.glass-card--clickable {
+  cursor: pointer;
+}
+
+/* Glow effect */
+.glass-card--glow {
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.15);
+}
+
+.glass-card--glow.glass-card--success {
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.15);
+}
+
+.glass-card--glow.glass-card--danger {
+  box-shadow: 0 0 24px rgba(248, 113, 113, 0.15);
+}
+
+/* Gradient border */
+.glass-card--gradient {
+  border: none;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.5) 0%,
+    rgba(59, 130, 246, 0.5) 50%,
+    rgba(167, 139, 250, 0.5) 100%
+  );
+}
+
+.glass-card--gradient .glass-card-content {
+  background: rgba(15, 15, 25, 0.95);
+  border-radius: 15px;
+  height: 100%;
+}
+
+.glass-card-gradient-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.6) 0%,
+    rgba(59, 130, 246, 0.4) 50%,
+    rgba(167, 139, 250, 0.6) 100%
+  );
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: gradientRotate 6s linear infinite;
+}
+
+@keyframes gradientRotate {
+  0% {
+    background: linear-gradient(0deg, rgba(139, 92, 246, 0.6), rgba(59, 130, 246, 0.4), rgba(167, 139, 250, 0.6));
+  }
+  25% {
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.6), rgba(59, 130, 246, 0.4), rgba(167, 139, 250, 0.6));
+  }
+  50% {
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.6), rgba(59, 130, 246, 0.4), rgba(167, 139, 250, 0.6));
+  }
+  75% {
+    background: linear-gradient(270deg, rgba(139, 92, 246, 0.6), rgba(59, 130, 246, 0.4), rgba(167, 139, 250, 0.6));
+  }
+  100% {
+    background: linear-gradient(360deg, rgba(139, 92, 246, 0.6), rgba(59, 130, 246, 0.4), rgba(167, 139, 250, 0.6));
+  }
+}
+
+/* Card sections */
+.glass-card-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.glass-card-description {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+
+.glass-card-body {
+  padding: 24px;
+}
+
+.glass-card-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Compact variant */
+.glass-card--compact .glass-card-header,
+.glass-card--compact .glass-card-body,
+.glass-card--compact .glass-card-footer {
+  padding: 16px;
+}
+
+/* Large variant */
+.glass-card--large .glass-card-header,
+.glass-card--large .glass-card-body {
+  padding: 32px;
+}
+
+.glass-card--large .glass-card-footer {
+  padding: 20px 32px;
+}

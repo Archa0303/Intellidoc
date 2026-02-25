@@ -1,0 +1,304 @@
+.animated-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.button-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: all 0.2s ease;
+}
+
+.button-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.button-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  z-index: 2;
+  transition: left 0.4s ease;
+}
+
+.animated-button:hover .button-shine {
+  left: 100%;
+}
+
+/* Variants */
+.animated-button--primary {
+  color: white;
+}
+
+.animated-button--primary .button-background {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+}
+
+.animated-button--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+}
+
+.animated-button--primary:hover .button-background {
+  filter: brightness(1.08);
+}
+
+.animated-button--secondary {
+  color: var(--text-primary);
+}
+
+.animated-button--secondary .button-background {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.animated-button--secondary:hover .button-background {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.animated-button--success {
+  color: white;
+}
+
+.animated-button--success .button-background {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+}
+
+.animated-button--success:hover {
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+}
+
+.animated-button--danger {
+  color: white;
+}
+
+.animated-button--danger .button-background {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+}
+
+.animated-button--danger:hover {
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+}
+
+.animated-button--ghost {
+  color: var(--text-secondary);
+}
+
+.animated-button--ghost .button-background {
+  background: transparent;
+}
+
+.animated-button--ghost:hover {
+  color: var(--text-primary);
+}
+
+.animated-button--ghost:hover .button-background {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.animated-button--outline {
+  color: #60a5fa;
+}
+
+.animated-button--outline .button-background {
+  background: transparent;
+  border: 1.5px solid rgba(59, 130, 246, 0.5);
+}
+
+.animated-button--outline:hover .button-background {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.7);
+}
+
+/* Sizes */
+.animated-button--sm {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  border-radius: 8px;
+}
+
+.animated-button--md {
+  padding: 10px 20px;
+  font-size: 0.8125rem;
+}
+
+.animated-button--lg {
+  padding: 14px 28px;
+  font-size: 0.9375rem;
+}
+
+.animated-button--xl {
+  padding: 18px 36px;
+  font-size: 1rem;
+}
+
+/* Full width */
+.animated-button--full-width {
+  width: 100%;
+}
+
+/* Loading */
+.animated-button--loading {
+  pointer-events: none;
+}
+
+.button-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  animation: rotate 0.8s linear infinite;
+}
+
+.spinner-circle {
+  stroke: currentColor;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 45;
+  animation: dash 1.2s ease-in-out infinite;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dash {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  50% {
+    stroke-dashoffset: 15;
+  }
+  100% {
+    stroke-dashoffset: 60;
+  }
+}
+
+/* Disabled */
+.animated-button--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.animated-button--disabled .button-shine {
+  display: none;
+}
+
+/* Icon */
+.button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.button-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Icon Button */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.icon-button:hover {
+  color: var(--text-primary);
+}
+
+.icon-button svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Icon Button Variants */
+.icon-button--ghost {
+  background: transparent;
+}
+
+.icon-button--ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.icon-button--filled {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.icon-button--filled:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.icon-button--primary {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  color: white;
+}
+
+.icon-button--primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Icon Button Sizes */
+.icon-button--sm {
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+}
+
+.icon-button--md {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+}
+
+.icon-button--lg {
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+}
+
+/* Icon Button Disabled */
+.icon-button--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
